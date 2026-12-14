@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5ff">
+  <title>Добавка — мессенджер для Windows от Dergaus</title>
+  <meta name="description" content="Общайтесь с друзьями, слушайте музыку в звонке без ботов и настраивайте звук микрофона. Скачайте Добавку для Windows и создайте свой сервер через Radmin VPN.">
+  <meta property="og:title" content="Добавка — общайтесь и слушайте музыку вместе">
+  <meta property="og:description" content="Мессенджер для Windows с групповыми звонками, музыкой и настройками голоса.">
+  <meta property="og:image" content="https://zvizdesc.github.io/Dobavka-releases/assets/chat.webp">
+  <link rel="icon" href="assets/logo.svg">
+  <link rel="preload" href="assets/cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="windows" viewBox="0 0 24 24"><path fill="currentColor" d="M1 3.8 10.1 2.5v8.7H1zm10.6-1.5L23 0.7v10.5H11.6zM1 12.7h9.1v8.7L1 20.1zm10.6 0H23v10.6l-11.4-1.7z"/></symbol>
+    <symbol id="tg" viewBox="0 0 24 24"><path fill="currentColor" d="M21.8 3.1c.7.4.4 1.8.2 3l-2.6 13.1c-.2 1.4-1 1.7-2 1l-6.1-4.5c-1-.7-.5-1.3.1-1.9l6.5-6.2c.4-.5.2-.8-.4-.4l-9.2 5.9c-.8.5-1.4.5-2.2.3L2 12.1c-1.3-.4-1.1-1.3.2-1.8l17.9-7.1c.7-.3 1.3-.3 1.7-.1Z"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="note" viewBox="0 0 24 24"><path d="M9 17V5l12-2v12M9 9l12-2"/><ellipse cx="6" cy="17.5" rx="3" ry="2.5"/><ellipse cx="18" cy="15.5" rx="3" ry="2.5"/></symbol>
+    <symbol id="phone" viewBox="0 0 24 24"><path d="M6.5 3h-2A1.5 1.5 0 0 0 3 4.7C3.9 13.1 10.9 20.1 19.3 21a1.5 1.5 0 0 0 1.7-1.5v-2a2 2 0 0 0-1.2-1.9l-3.1-1.3a1.8 1.8 0 0 0-2 .4L13 16.3A16 16 0 0 1 7.7 11l1.6-1.7a1.8 1.8 0 0 0 .4-2L8.4 4.2A2 2 0 0 0 6.5 3Z"/></symbol>
+    <symbol id="mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0m-7 7v4m-3 0h6"/></symbol>
+  </svg>
+  <div class="top" id="top">
+    <header class="wrap">
+      <a class="brand" href="#top"><img src="assets/logo.svg" alt="" width="42" height="42">Добавка</a>
+      <nav id="links" aria-label="Основная навигация">
+        <a href="#features">Возможности</a><a href="#start">Как начать</a><a href="#faq">Вопросы</a>
+      </nav>
+      <a class="telegram" href="https://t.me/dobavka_app"><svg><use href="#tg"/></svg>Telegram</a>
+      <button id="menu" aria-expanded="false" aria-controls="links" aria-label="Меню"><span></span><span></span></button>
+    </header>
+    <main class="wrap hero">
+      <div class="copy">
+        <h1>Общайтесь.<br><span>Слушайте<br>вместе.</span></h1>
+        <p>Мессенджер для Windows, где можно созвониться с друзьями и включить музыку прямо в звонке без ботов.</p>
+        <a class="download" href="https://github.com/Zvizdesc/Dobavka-releases/releases/download/v1.28.8/Dobavka-Setup-1.28.8.exe"><svg><use href="#windows"/></svg>Скачать для Windows</a>
+        <a class="version" href="https://github.com/Zvizdesc/Dobavka-releases/releases/latest">Версия 1.28.8 · 120 МБ</a>
+      </div>
+      <div class="visual">
+        <div class="orbit"></div>
+        <img class="headphones" src="assets/headphones.webp" alt="" width="1254" height="1254" fetchpriority="high">
+        <div class="sticker" aria-hidden="true"><svg><use href="#note"/></svg></div>
+        <div class="player">
+          <button id="play" aria-label="Включить музыкальный пример">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path class="triangle" d="M6 4.5Q6 2 8.5 3.5L21 11q1.5 1 0 2L8.5 20.5Q6 22 6 19.5Z"/><path class="pause" d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg>
+          </button>
+          <div class="track">
+            <div class="caption"><strong>Музыка в звонке</strong><span id="time">0:24</span></div>
+            <div id="wave" aria-hidden="true"></div>
+          </div>
+          <audio id="audio" preload="none" src="assets/duo.mp3"></audio>
+        </div>
+      </div>
+    </main>
+  </div>
+  <section class="wrap features" id="features">
+    <h2>Возможности</h2>
+    <div class="cards">
+      <article>
+        <svg><use href="#phone"/></svg><h3>Звонки и чаты</h3>
+        <p>Общайтесь один на один или в группе, отправляйте файлы и показывайте экран.</p>
+        <button class="shot" data-image="call"><img src="assets/call.webp" loading="lazy" alt="Открыть окно звонка крупнее"></button>
+      </article>
+      <article>
+        <svg><use href="#note"/></svg><h3>Музыка в звонке</h3>
+        <p>Включите трек с компьютера или из Яндекс Музыки. Его услышит и ваш собеседник.</p>
+        <button class="shot" data-image="music"><img src="assets/music.webp" loading="lazy" alt="Открыть плеер крупнее"></button>
+      </article>
+      <article>
+        <svg><use href="#mic"/></svg><h3>Настройка голоса</h3>
+        <p>Усильте микрофон, уберите фоновый шум или измените голос с помощью эффектов.</p>
+        <button class="shot" data-image="eq"><img src="assets/eq.webp" loading="lazy" alt="Открыть эквалайзер крупнее"></button>
+      </article>
+    </div>
+  </section>
+  <section id="start" class="wrap">
+    <div>
+      <h2>Как начать</h2>
+      <ol>
+        <li><h3>Установите Добавку</h3><p>Скачайте мессенджер на каждый компьютер. В <a href="https://www.radmin-vpn.com/ru/">Radmin VPN</a> создайте общую сеть и пригласите в неё друзей.</p></li>
+        <li><h3>Создайте сервер</h3><p>Один из вас нажимает «Создать сервер», указывает свой IP из Radmin VPN и передаёт друзьям IP и порт.</p></li>
+        <li><h3>Подключитесь к друзьям</h3><p>Остальные выбирают «Подключиться» и вводят IP и порт. При первом входе каждый регистрируется на сервере.</p></li>
+      </ol>
+      <a class="guide" href="https://t.me/dobavka_app/15">Инструкция в Telegram <svg><use href="#arrow"/></svg></a>
+    </div>
+    <button class="shot" data-image="chat"><img loading="lazy" src="assets/chat.webp" alt="Открыть снимок чата в Добавке"></button>
+  </section>
+  <section id="faq" class="wrap">
+    <h2>Частые вопросы</h2>
+    <details><summary>Нужно ли держать сервер включённым?</summary><p>Да. Пока вы общаетесь, компьютер владельца сервера должен быть включён, а сам сервер запущен. После полного закрытия приложения снова откройте сервер в боковой панели.</p></details>
+    <details><summary>Как включить музыку для собеседника?</summary><p>Во время звонка нажмите на значок ноты. На вкладке «С компьютера» выберите аудиофайл и нажмите «Воспроизвести». Для Яндекс Музыки откройте соответствующую вкладку, включите трек и нажмите «Передавать музыку».</p></details>
+    <details><summary>Как изменить голос во время звонка?</summary><p>Откройте эквалайзер микрофона кнопкой с ползунками. Включите обработку голоса, выберите готовый эффект или настройте усиление и высоту голоса вручную.</p></details>
+    <details><summary>Как обновить приложение?</summary><p>При запуске Добавка проверяет обновления и скачивает новую версию. Когда загрузка завершится, выберите «Обновить и перезапустить» в меню значка приложения в трее Windows.</p></details>
+    <details><summary>Где скачать установщик для Windows?</summary><p>Кнопка «Скачать для Windows» загружает файл .exe с GitHub. Все версии доступны на <a href="https://github.com/Zvizdesc/Dobavka-releases/releases">странице релизов</a>.</p></details>
+  </section>
+  <footer class="wrap">
+    <a class="brand" href="#top"><img src="assets/logo.svg" width="34" height="34" alt="">Добавка</a>
+    <span>© 2026 Dergaus</span>
+    <a href="https://github.com/Zvizdesc/Dobavka-releases">GitHub</a>
+    <a href="https://t.me/dobavka_app">Telegram</a>
+  </footer>
+  <dialog aria-label="Интерфейс Добавки"><button aria-label="Закрыть">×</button><img alt=""></dialog>
+</body>
+</html>
